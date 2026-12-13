@@ -26,6 +26,10 @@ census was complete, fresh, authorized, healthy, deployed, or live. Bind those
 claims through the applicable source census, CI witness, publication receipt,
 runtime readback, and proof/evaluation records.
 
+## Scope and data boundary
+
+A pin commits only to the exact caller-supplied set of repository names and head SHAs. The excerpt states no clinical or patient-data boundary; non-clinical status, patient data, PHI, and synthetic-only handling are UNKNOWN.
+
 ## Why
 
 The estate ships fast, with repository heads moving throughout a work session.
@@ -68,6 +72,13 @@ snapshot.
 - Each input pin is self-verified before a drift result is emitted.
 - A pin is a snapshot of supplied facts, not a claim of census completeness,
   health, publication, or runtime state.
+
+## What this is NOT
+
+- A pin is not proof that the input census was complete, fresh, authorized, healthy, deployed, or live.
+- A pin is not a claim of census completeness, health, publication, or runtime state; those claims are bound through the applicable source census, CI witness, publication receipt, runtime readback, and proof/evaluation records.
+- `receipts/2026-09-05T0051Z-alignment-sweep-1.json` is not a `szl.estate-pin/v1` head pin or a complete current estate snapshot, and it must not be passed to `pin_diff`.
+- Malformed, ambiguous, or tampered pins are not collapsed into an apparently clean diff; `pin_diff` returns `INVALID`.
 
 ## License
 
